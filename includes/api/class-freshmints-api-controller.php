@@ -38,21 +38,10 @@ abstract class Freshmints_Api_Controller {
 	}
 
 	/**
-	 * Retrieve the API key for Gemini using WP Connectors API and ecosystem settings.
+	 * Retrieve the API key for Gemini from the official core `google` connector.
 	 */
 	protected function get_gemini_api_key() {
-		foreach ( array( 'google', 'google_gemini_api_key' ) as $connector_id ) {
-			$api_key = Freshmints_Connectors::get_key( $connector_id );
-			if ( $api_key !== '' ) {
-				return $api_key;
-			}
-		}
-
-		// Kept on purpose: the Docker stack injects GEMINI_API_KEY into the container environment
-		// (.env -> docker-compose.yml) and it is in use on this site. It is not a name the core
-		// `google` connector declares (that is GOOGLE_API_KEY), so the resolver cannot see it.
-		$env_key = getenv( 'GEMINI_API_KEY' );
-		return is_string( $env_key ) ? trim( $env_key ) : '';
+		return Freshmints_Connectors::get_key( 'google' );
 	}
 
 	/**
