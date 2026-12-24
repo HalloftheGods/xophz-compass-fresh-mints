@@ -68,7 +68,10 @@ class Xophz_Compass_Freshmints_Public {
 		$host = preg_replace( '/:\d+$/', '', $host );
 		$parts = explode( '.', $host );
 
-		if ( count( $parts ) >= 2 ) {
+		// A bare domain such as youmeos.com has no subdomain; only *.localhost may use two labels.
+		$min_labels = 'localhost' === strtolower( (string) end( $parts ) ) ? 2 : 3;
+
+		if ( count( $parts ) >= $min_labels ) {
 			$sub = strtolower( $parts[0] );
 			$reserved = array( 'www', 'localhost', 'mycompass', 'app', 'mail', 'preview', 'freshmints', 'compass', 'api', 'admin' );
 			if ( ! in_array( $sub, $reserved, true ) && ! filter_var( $host, FILTER_VALIDATE_IP ) ) {
